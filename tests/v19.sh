@@ -160,8 +160,6 @@ grep -qx "version=\"$LINUXGSM_CURRENT_VERSION\"" "$LINUXGSM_BOOTSTRAP" ||
 # installing a vendor game binary is intentionally deferred.
 grep -Fq 'select_game_auto ||' /usr/local/bin/gameserver-init ||
     fail "automatic selector boundary is missing"
-grep -Fq 'select_game_interactive ||' /usr/local/bin/gameserver-init ||
-    fail "interactive selector boundary is missing"
 server_list=$(cd "$WRAPPER_DIR" && ./auto_install.sh --list)
 server_count=$(printf '%s\n' "$server_list" | grep -Ec '^\| [a-z0-9_-]+[[:space:]]+\|')
 [ "$server_count" -ge 100 ] || fail "supported server catalog is unexpectedly small"

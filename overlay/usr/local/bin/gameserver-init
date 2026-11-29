@@ -68,15 +68,14 @@ install_game() {
         # merged
         bash -e ./auto_install.sh -g "$GAME" -u "$GAMEUSER" -p "/home/$GAMEUSER/gameserver" \
             || exit_code=$?
-        if [[ $exit_code -eq 0 ]]; then
-            touch "/etc/gameserver/installation.done"
-        else
+        if [[ $exit_code -ne 0 ]]; then
             clean_exit 1 "Install failed. Please check previous logs for details."
         fi
         # Enable server start on boot
-        systemctl enable gameserver
+        systemctl enable gameserver || return 1
     fi
-    systemctl start gameserver
+    systemctl start gameserver || return 1
+    touch "/etc/gameserver/installation.done"
 }
 
 install_exit_code=0

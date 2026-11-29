@@ -45,6 +45,8 @@ class SelectionTest(unittest.TestCase):
         self.assertIn('init game=', self.run_hook(True, True, sec_updates='FORCE', tty=True))
     def test_setup_only_without_tty_defers_selection(self):
         self.assertNotIn('init game=', self.run_hook(True, True, sec_updates='FORCE'))
+    def test_no_tty_without_fence_or_updates_defers_selection(self):
+        self.assertNotIn('init game=', self.run_hook(True, False))
     def test_headless_without_game_defers_selection(self):
         events = self.run_hook(False, True)
         self.assertNotIn('init game=', events)

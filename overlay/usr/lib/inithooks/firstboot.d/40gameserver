@@ -14,7 +14,7 @@ $INITHOOKS_PATH/bin/setpass.py "$GAMEUSER" --pass="$APP_PASS"
 unset skip_init
 # The first-login fence stays active during interactive setup. Headless
 # turnkey-init runs also need defaults and must not open an interactive menu.
-if { [[ -z "${_TURNKEY_INIT:-}" ]] || [[ ! -t 0 ]]; } && { [[ -n "$SEC_UPDATES" ]] || systemctl -q is-active turnkey-init-fence; }; then
+if [[ ! -t 0 ]] || { [[ -z "${_TURNKEY_INIT:-}" ]] && { [[ -n "$SEC_UPDATES" ]] || systemctl -q is-active turnkey-init-fence; }; }; then
     APP_GAMESERVER_REPO="${APP_GAMESERVER_REPO:-https://github.com/jesinmat/linux-gameservers.git}"
     APP_GAMESERVER_BRANCH="${APP_GAMESERVER_BRANCH:-master}"
     [[ -n "$GAME" ]] || skip_init=true
