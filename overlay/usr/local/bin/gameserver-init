@@ -12,7 +12,11 @@ clean_exit() {
     shift
     sed -i "\|^$GAMEUSER| s|^|#|" "$SUDOERS_FILE"
     if [[ $exit_code -ne 0 ]]; then
-        rm -f /etc/gameserver/gameserver
+        # Keep an already installed server's selection when a later start
+        # fails, so the operator can correct the cause and retry.
+        if [[ ! -f /etc/gameserver/installation.done ]]; then
+            rm -f /etc/gameserver/gameserver
+        fi
         echo
         if [[ $# -gt 0 ]]; then
             echo "FATAL: $@"
