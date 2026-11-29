@@ -41,10 +41,17 @@ def main(gameservers_dir):
     if selected_game:
         copy(os.path.join(games_dir, selected_game[0], "game_properties.sh"),
              "/etc/gameserver/gameserver")
+    else:
+        from dialog import Dialog
+        Dialog(dialog="dialog").msgbox(
+            "No game was installed. To choose one later, open Advanced, "
+            "Game Server, then Select Game in the Configuration Console.",
+            title="Game selection deferred")
+        return 2
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         print("Provide path to gameservers repository directory!")
         exit(1)
-    main(sys.argv[1])
+    sys.exit(main(sys.argv[1]))

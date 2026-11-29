@@ -20,7 +20,7 @@ clean_exit() {
             echo "FATAL: Install was interrupted and/or failed."
         fi
     else
-        echo "Installation complete."
+        echo "${1:-Installation complete.}"
     fi
     exit $exit_code
 }
@@ -42,7 +42,15 @@ select_game() {
         else
             # Exit if not running interactively, game will be selected on first login
             [[ -n $(stty size) ]] || clean_exit 0 "Detected non-interactive run (& GAME not set); skipping install."
-            select_game_interactive || clean_exit 1 "No game selected."
+            if select_game_interactive; then
+                :
+            else
+                selection_status=$?
+                if [[ $selection_status -eq 2 ]]; then
+                    clean_exit 0 "Game selection deferred."
+                fi
+                clean_exit 1 "Game selection failed."
+            fi
         fi
     fi
 }

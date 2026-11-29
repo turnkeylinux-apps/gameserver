@@ -1,7 +1,8 @@
 turnkey-gameserver-19.1 (1) turnkey; urgency=medium
 
   * Offer the game selector during interactive first login, including while
-    the setup fence is active. Preserve unattended game selection.
+    the setup fence is active. Preserve unattended game selection. Let users
+    defer selection and report installation failures accurately.
 
  -- Liraz Siri <liraz@liraz.org>  Sun, 29 Nov 2026 09:00:00 +0000
 
