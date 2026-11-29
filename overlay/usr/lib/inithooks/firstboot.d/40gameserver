@@ -1,4 +1,7 @@
 #!/bin/bash -e
+# reconfigure: yes
+# reconfigure-title: Game Server
+# reconfigure-description: Change the game account password and software source; start the game server.
 # select and start game server
 
 . /etc/default/inithooks
@@ -9,9 +12,9 @@ GAMEUSER=${GAMEUSER:-gameuser}
 $INITHOOKS_PATH/bin/setpass.py "$GAMEUSER" --pass="$APP_PASS"
 
 unset skip_init
-# if sec updates set (or turnkey-init-fence is active), then we must be running
-# non-interactively so we should set default values
-if [[ -n "$SEC_UPDATES" ]] || systemctl -q is-active turnkey-init-fence ; then
+# The first-login fence stays active during interactive setup. Only use the
+# headless defaults when the hook was not invoked by turnkey-init.
+if [[ -z "${_TURNKEY_INIT:-}" ]] && { [[ -n "$SEC_UPDATES" ]] || systemctl -q is-active turnkey-init-fence; }; then
     APP_GAMESERVER_REPO="${APP_GAMESERVER_REPO:-https://github.com/jesinmat/linux-gameservers.git}"
     APP_GAMESERVER_BRANCH="${APP_GAMESERVER_BRANCH:-master}"
     [[ -n "$GAME" ]] || skip_init=true
